@@ -52,9 +52,11 @@ internal fun BlinkyScreen(
         NordicAppBar(
             title = { Text(text = viewModel.deviceName ?: stringResource(R.string.unnamed_device)) },
             onNavigationButtonClick = onNavigateUp,
+            /*
             actions = {
                 LoggerAppBarIcon(onClick = viewModel::openLogger)
             }
+            */
         )
         RequireBluetooth {
             when (val s = state) {

@@ -2,14 +2,28 @@ package no.nordicsemi.android.blinky
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import no.nordicsemi.android.blinky.ui.control.BlinkyDevice
 import no.nordicsemi.android.blinky.ui.control.BlinkyKey
 import no.nordicsemi.android.blinky.ui.control.blinkyEntry
@@ -21,9 +35,9 @@ import no.nordicsemi.android.scanner.scannerEntry
 import no.nordicsemi.kotlin.ble.core.android.AndroidEnvironment
 import no.nordicsemi.kotlin.ble.environment.android.compose.LocalEnvironmentOwner
 import javax.inject.Inject
-
+import androidx.compose.ui.Alignment
 @AndroidEntryPoint
-class MainActivity: NordicActivity() {
+class MainActivity : NordicActivity() {
     @Inject
     lateinit var environment: AndroidEnvironment
 
@@ -35,22 +49,43 @@ class MainActivity: NordicActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // If the Activity was opened with an EXTRA_DEVICE in the Intent,
-        // it should immediately launch the Blinky entry.
         val identifier = intent.getStringExtra(EXTRA_DEVICE)
         val name = intent.getStringExtra(EXTRA_NAME)
         intent.removeExtra(EXTRA_DEVICE)
         intent.removeExtra(EXTRA_NAME)
 
         setContent {
-            // Providing the LocalEnvironmentOwner to the App allows to mock permission
-            // requests in the mock environment.
-            // Note the plural in "valueS = " below. The Environment owner provides an array of values.
             CompositionLocalProvider(values = LocalEnvironmentOwner provides environment) {
-                // Apply the Nordic theme. Swtch to MaterialTheme for default look & feel.
                 NordicTheme {
-                    Overlay {
-                        App(identifier, name)
+                    var showImage by rememberSaveable { mutableStateOf(true) }
+
+                    LaunchedEffect(Unit) {
+                        if (showImage) {
+                            delay(2000) // 表示時間（2秒）
+                            showImage = false
+                        }
+                    }
+
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        Overlay {
+                            App(identifier, name)
+                        }
+
+                        if (showImage) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color.Black),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.startup_image),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.FillWidth
+                                )
+                            }
+                        }
                     }
                 }
             }

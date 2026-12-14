@@ -16,7 +16,7 @@
 
         <activity
             android:name=".MainActivity"
-            android:theme="@style/NordicTheme.SplashScreen"
+            android:theme="@style/NordicTheme"
             android:launchMode="singleTop"
             android:exported="true">
             <intent-filter>
