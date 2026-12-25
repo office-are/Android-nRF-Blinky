@@ -14,4 +14,6 @@ dependencies {
     implementation(nordic.scanner.ble)
     // This module contains a Nav3 entry point.
     implementation(libs.androidx.navigation3.runtime)
+
+    implementation("androidx.compose.material:material-icons-core")
 }

@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.nordic.application.compose)
     // https://github.com/nordicsemi/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidHiltConventionPlugin.kt
     alias(libs.plugins.nordic.hilt)
+
+    id("com.mikepenz.aboutlibraries.plugin.android")
 }
 
 android {
@@ -53,4 +55,15 @@ dependencies {
     implementation(libs.slf4j.timber)
     // Leak Canary lib allows to easily find memory leaks in the app.
     debugImplementation(libs.leakcanary)
+
+    implementation("com.mikepenz:aboutlibraries-core:14.0.1")
+    implementation("com.mikepenz:aboutlibraries-compose-m3:14.0.1")
+
+    implementation("androidx.compose.material:material-icons-core")
+}
+
+aboutLibraries {
+    collect {
+        configPath = file("../config/aboutlibraries")
+    }
 }

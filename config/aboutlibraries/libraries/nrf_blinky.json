@@ -1,0 +1,16 @@
+{
+  "uniqueId": "no.nordicsemi.android:nrf-blinky",
+  "developers": [
+    {
+      "name": "Nordic Semiconductor ASA",
+      "organisationUrl": "https://www.nordicsemi.com/"
+    }
+  ],
+  "artifactVersion": "Modified",
+  "description": "Based on Android-nRF-Blinky by Nordic Semiconductor.",
+  "name": "Android-nRF-Blinky",
+  "licenses": [
+    "bsd_3_nordic"
+  ],
+  "website": "https://github.com/NordicSemiconductor/Android-nRF-Blinky"
+}
