@@ -25,7 +25,7 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "nRF Blinky"
+rootProject.name = "lCtrl"
 
 include(":app")
 include(":scanner")

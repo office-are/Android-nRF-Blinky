@@ -10,7 +10,7 @@ plugins {
 android {
     namespace = "no.nordicsemi.android.blinky"
     defaultConfig {
-        applicationId = "no.nordicsemi.android.nrfblinky"
+        applicationId = "io.github.kuma_hati_labo.lctrl"
     }
     @Suppress("UnstableApiUsage")
     androidResources {
